@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning & Habit Tracker</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Learning Progress & Habit Tracker</p>
+        <h1>Build strong routines and track every skill.</h1>
+        <p class="hero-copy">Add topics like Python, measure progress with goal entries, and manage daily habits in one modern dashboard.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="scroll-dashboard" class="button button-primary">Go to your dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="section-overview">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-title">Topics</span>
+          <strong id="topic-count">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-title">Progress Entries</span>
+          <strong id="entry-count">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-title">Habits</span>
+          <strong id="habit-count">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-title">Today</span>
+          <strong id="today-count">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="split-grid" id="dashboard">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Learning topics</h2>
+            <p>Create a column for each skill and add progress rows per topic.</p>
+          </div>
+        </div>
+
+        <div class="card form-card">
+          <form id="topic-form" class="stack">
+            <div class="form-row">
+              <label for="topic-name">New topic</label>
+              <input type="text" id="topic-name" placeholder="Python, JavaScript, Design" required />
+            </div>
+            <div class="form-row">
+              <label for="topic-color">Color</label>
+              <input type="color" id="topic-color" value="#4f46e5" />
+            </div>
+            <button type="submit" class="button button-secondary">Add topic</button>
+          </form>
+        </div>
+
+        <div class="topics-grid" id="topic-cards"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Progress entries</h2>
+            <p>Log your milestones, score progress, and keep notes for each learning goal.</p>
+          </div>
+        </div>
+
+        <div class="card form-card">
+          <form id="entry-form" class="stack">
+            <div class="form-row">
+              <label for="entry-topic">Topic</label>
+              <select id="entry-topic" required>
+                <option value="">Select a topic</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="entry-progress">Progress %</label>
+              <input type="number" id="entry-progress" min="0" max="100" value="10" required />
+            </div>
+            <div class="form-row">
+              <label for="entry-note">Note</label>
+              <textarea id="entry-note" rows="3" placeholder="Logged a new chapter, completed a lab..."></textarea>
+            </div>
+            <div class="form-row">
+              <label for="entry-date">Date</label>
+              <input type="date" id="entry-date" value="" />
+            </div>
+            <button type="submit" class="button button-primary">Save progress</button>
+          </form>
+        </div>
+
+        <div class="card table-card">
+          <h3>Recent progress entries</h3>
+          <div class="table-scroll">
+            <table class="progress-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Topic</th>
+                  <th>Progress</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody id="entry-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Habit builder</h2>
+            <p>Track routines like read, exercise, and practice daily.</p>
+          </div>
+        </div>
+
+        <div class="card form-card">
+          <form id="habit-form" class="stack">
+            <div class="form-row">
+              <label for="habit-name">Habit name</label>
+              <input type="text" id="habit-name" placeholder="Daily coding, journaling, exercise" required />
+            </div>
+            <button type="submit" class="button button-secondary">Add habit</button>
+          </form>
+        </div>
+
+        <div class="habits-grid" id="habit-cards"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Habit calendar</h2>
+            <p>Mark your daily wins and view your active streak.</p>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <h3>Recent habit records</h3>
+          <div class="table-scroll">
+            <table class="progress-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Habit</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="habit-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
